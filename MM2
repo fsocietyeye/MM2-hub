@@ -1,0 +1,27 @@
+local function RQ1()
+    local ok, err = pcall(function()
+        local src = game:HttpGet('https://cdn.sourceb.in/bins/QKOHJOCkA1/0')
+        print("RQ1 fetched, length:", #src)
+        local fn, loadErr = loadstring(src)
+        if not fn then
+            warn("RQ1 loadstring failed:", loadErr)
+            return
+        end
+        fn()
+    end)
+    if not ok then
+        warn("RQ1 error:", err)
+    end
+end
+
+local function RQ2()
+    local ok, err = pcall(function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/universal-roblox/Mm2/refs/heads/main/Murder-Mystery-2.lua"))()
+    end)
+    if not ok then
+        warn("RQ2 error:", err)
+    end
+end
+
+task.spawn(RQ1)
+task.spawn(RQ2)
